@@ -279,13 +279,19 @@ function startVoice(){
     recognition.onresult=function(event){
 
 
-
         let voiceText = event.results[0][0].transcript;
 
 
+        let input = document.getElementById("message");
 
-        document.getElementById("message").value = voiceText;
 
+        input.value = voiceText;
+
+
+        // Mobile browser input change detect করার জন্য
+        input.dispatchEvent(new Event("input", {
+            bubbles:true
+        }));
 
 
     };
